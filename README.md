@@ -12,9 +12,9 @@ The first prototype has two main boards linked through magnetic `2×8P` pogo-pin
   - `FE1.1s` 4-port USB HS hub (Port 1 to MCU, Ports 2–3 to top USB-C expansion slots, Port 4 to a hidden slot under the stand)
   - `12× SN74HC165` daisy-chained on `SPI1` (~33.6 kHz scan for 87 keys, pointing stick buttons, macro keys, wheel click, and status pins)
   - `E73-2G4M08S1C` (`nRF52840`) for BLE 5.0 and 2.4 GHz dongle mode (1000 / 500 / 250 / 125 Hz polling)
-  - `SK8707` pointing stick (PS/2), `1.9"` `ST7789` LCD, `CEN97/EC10E` scroll wheel, `W25Q64` 8 MB Flash, and `87× SK6812MINI-E` LEDs (high-side `AO3401A` power cutoff when wireless/asleep)
+  - `SK8707` pointing stick (PS/2), `1.9"` `ST7789` LCD, `CEN97/EC10E` scroll wheel, `W25Q64` 8 MB Flash, and `103× SK6812MINI-E RGBW (4000K)` LEDs (high-side `AO3401A` power cutoff when wireless/asleep)
   - Separate isolated `Control USB-C` (`CH340K/CP2102N` + `CA-IS3722` isolator + physical kill switch) wired to `USART6` so the control PC shares no ground with the target PC
-  - `BQ24075` power-path charger + `SY8088AAC` buck + `MAX17048` fuel gauge + 2000 mAh LiPo
+  - `BQ24075` power-path charger + `SY8088AAC` buck + `MAX17048` fuel gauge + 4000 mAh LiPo
 
 - **Knob & macropad module (`STM32G431RBT6`, LQFP-64)**
   - Left `1.54"` `ST7789` LCD, right FOC haptic knob (`GM2804` motor + `MT6701CT` encoder + `TMC6300` driver + `FP6298` 8 V boost), and a 4×4 keypad
@@ -27,7 +27,7 @@ Both boards use a `12 MHz` crystal and `USART2` (`PA1/PA2/PA3`) with hardware RS
 | Board | MCU | Clock | USB | DMA Used |
 | :--- | :--- | :--- | :--- | :---: |
 | Mainboard | `AT32F405RCT7` | 216 MHz | On-chip HS PHY (`OTGHS_R` 12 kΩ 1%) | 12 / 14 ch |
-| Knob Module | `STM32G431RBT6` | 170 MHz | USB FS (`HSI48` + `CRS`) | 8 / 12 ch |
+| Knob Module | `STM32G431RBT6` | 170 MHz | USB FS (`HSI48` + `CRS`) | 9 / 12 ch |
 
 A few things I ran into while setting up AT32 WorkBench and STM32CubeMX:
 - On `AT32F405RCT7` LQFP-64, `PB11/13/14/15` are not available because the pins are used by the internal USB HS PHY, so `SPI2` goes to `PB1/PA10` and `USART1_RX` moves to `PB3`.
@@ -46,6 +46,6 @@ A few things I ran into while setting up AT32 WorkBench and STM32CubeMX:
 - [x] LTspice power, RF filter, and `SBU1` RC simulations
 - [x] MATLAB FOC torque and damping stability model
 - [x] `AT32F405` & `STM32G431` pinout, clock tree, DMA, and NVIC configs
-- [ ] Shared binary protocol (`shared_protocol.h`) & C state-machine tests
+- [x] Shared binary protocol (`shared_protocol.h`) & C state-machine tests
 - [ ] 4-layer PCB schematics and layout (Altium Designer)
 - [ ] Enclosure CAD (Fusion 360) and prototype bring-up
