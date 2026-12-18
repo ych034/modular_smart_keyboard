@@ -38,9 +38,9 @@ extern "C" {
 #define SK_FOC_MAX_CURRENT_MA       450u   /* Thermal RMS current limit (0.45 A) */
 #define SK_FOC_MAX_KD_MILLI         18u    /* Damping stability ceiling (0.018 N*m/(rad/s)) */
 
-#define SK_HOST_RGB_KEYS            87u    /* Host matrix per-key SK6812MINI-E count */
+#define SK_HOST_RGB_KEYS            84u    /* Host matrix per-key SK6812MINI-E count */
 #define SK_MOD_A_RGB_KEYS           16u    /* Mod A per-key SK6812MINI-E count */
-#define SK_TOTAL_RGB_KEYS           103u   /* Combined host + Mod A per-key RGB count */
+#define SK_TOTAL_RGB_KEYS           100u   /* Combined host + Mod A per-key RGB count */
 #define SK_RGB_HOST_CAP_MA          700u   /* Host wired RGB current ceiling */
 #define SK_RGB_MOD_A_CAP_MA         150u   /* Mod A wired RGB current ceiling */
 #define SK_RGB_HOST_WL_ECO_MA       150u   /* Host wireless eco daylight cap */

@@ -194,7 +194,7 @@ int8_t  sk_apply_deadzone_i8(int8_t raw, uint8_t deadzone);
 int16_t sk_apply_deadzone_i16(int16_t raw, uint16_t deadzone);
 bool    sk_cfg_sanitize(sk_device_cfg_t *cfg);
 
-/* 103-key RGB automatic current-cap scaler */
+/* 100-key RGB automatic current-cap scaler */
 uint32_t sk_rgb_apply_current_cap(
     const uint8_t *in_rgb,
     uint8_t       *out_rgb,

@@ -655,7 +655,7 @@ static void test_14_deadzone_and_webhid_sanitize(void)
 
     /* Wire round-trip of WebHID per-key RGB chunk (52 bytes) */
     memset(&chunk, 0, sizeof(chunk));
-    chunk.start_index = 87u;
+    chunk.start_index = SK_HOST_RGB_KEYS;
     chunk.led_count = SK_MOD_A_RGB_KEYS;
     chunk.apply_immediately = 1u;
     chunk.rgb_triplets[0] = 0x11u;
@@ -679,7 +679,7 @@ static void test_14_deadzone_and_webhid_sanitize(void)
     }
     CHECK(got);
     CHECK(rx.hdr.msg_type == SK_MSG_RGB_PER_KEY_FRAME);
-    CHECK(rx.payload[0] == 87u);
+    CHECK(rx.payload[0] == SK_HOST_RGB_KEYS);
     CHECK(rx.payload[1] == SK_MOD_A_RGB_KEYS);
 
     printf("  [PASS] test_14_deadzone_and_webhid_sanitize\n");
